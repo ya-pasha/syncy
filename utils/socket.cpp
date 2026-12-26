@@ -111,6 +111,34 @@ socket_t::socket_t(socket_t&& other) {
     }
 }
 
+socket_t& socket_t::operator=(socket_t&& other) {
+    if (this != &other) {
+        close_socket();  // release the fd we currently own
+        m_s_fd = other.m_s_fd;
+        m_s_type = other.m_s_type;
+        m_info.m_addr_v6 = other.m_info.m_addr_v6;
+        m_info.m_addr_v4 = other.m_info.m_addr_v4;
+        std::memcpy(&m_addr, &other.m_addr, sizeof(sockaddr_in_t));
+        std::memcpy(&m_peer_addr, &other.m_peer_addr, sizeof(sockaddr_in_t));
+        m_server_port = other.m_server_port;
+        m_proto = other.m_proto;
+        m_family = other.m_family;
+        m_is_blocking = other.m_is_blocking;
+
+        // Reset the source, exactly as the move constructor does.
+        other.m_s_fd = -1;
+        other.m_s_type = type_e::UNKNOWN_SOCKET;
+        other.m_info.m_addr_v6 = 0xFFFFFFFFFFFFFFFF;
+        other.m_info.m_addr_v4 = 0xFFFFFFFF;
+        std::memset(&other.m_addr, 0, sizeof(sockaddr_in_t));
+        std::memset(&other.m_peer_addr, 0, sizeof(sockaddr_in_t));
+        other.m_server_port = 0xFFFF;
+        other.m_proto = 0xFF;
+        other.m_family = 0;
+    }
+    return *this;
+}
+
 void socket_t::close_socket() {
     if (m_s_fd != -1) {
         close(m_s_fd);

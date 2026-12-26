@@ -267,7 +267,7 @@ using ::testing::_;
 using ::testing::AtLeast;
 using ::testing::Return;
 
-struct mock_network_api : public base_api, non_copyable {
+struct mock_network_api : public base_api, traits::non_copyable {
     MOCK_METHOD(int, send, (std::string&), (override));
     MOCK_METHOD(int, send_by_view, ((std::string_view), (const connection_view_t*)), (override));
     MOCK_METHOD(int, recv, ((char*), (connection_view_t&)), (override));

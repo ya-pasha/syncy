@@ -13,7 +13,8 @@ FetchContent_MakeAvailable(googletest)
 
 set(NAME syncy-utils-test)
 
-add_executable(${NAME} main.cpp)
+add_executable(${NAME} main.cpp connection_storage_test.cpp
+                         request_test.cpp response_test.cpp socket_test.cpp)
 target_link_libraries(${NAME} PRIVATE GTest::gtest_main utils)
 
 include(GoogleTest)

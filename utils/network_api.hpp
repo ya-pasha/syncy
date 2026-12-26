@@ -3,6 +3,7 @@
 #include <string_view>
 #include <memory>
 #include <poll.h>
+#include "traits/non_copyable.hpp"
 
 #include "connection_view.hpp"
 
@@ -16,7 +17,7 @@ struct base_api {
     virtual bool is_non_blocking() const = 0;
 };
 
-struct network_api final : public base_api, non_copyable {
+struct network_api final : public base_api, traits::non_copyable {
     network_api();
     ~network_api() override;
     network_api(const socket_t&) = delete;

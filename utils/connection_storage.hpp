@@ -34,20 +34,17 @@ struct connection_storage_t {
     }
 
     bool add_conn(const T& conn, group_t gid) {
-        bool added = true;
+        if (m_memberships.find(conn) != m_memberships.end()) {
+            return false;
+        }
 
         if (m_groups.find(gid) == m_groups.end()) {
             m_groups[gid] = {};
-            m_groups.at(gid).insert(conn);
-            m_memberships.emplace(conn, gid);
-        } else if (m_memberships.find(conn) == m_memberships.end()) {
-            m_groups[gid].insert(conn);
-            m_memberships.emplace(conn, gid);
-        } else {
-            added = false;
         }
+        m_groups.at(gid).insert(conn);
+        m_memberships.emplace(conn, gid);
 
-        return added;
+        return true;
     }
 
     bool del_conn(const T& conn) {

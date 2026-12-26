@@ -6,6 +6,7 @@
 response_t::response_t(response_t&& other) {
     m_payload = other.m_payload;
     m_type = other.m_type;
+    m_extra_payloads_start_idx = other.m_extra_payloads_start_idx;
 
     other.clear();
 }
@@ -13,6 +14,7 @@ response_t::response_t(response_t&& other) {
 response_t& response_t::operator=(response_t&& other) {
     m_payload = other.m_payload;
     m_type = other.m_type;
+    m_extra_payloads_start_idx = other.m_extra_payloads_start_idx;
 
     other.clear();
     return *this;
@@ -154,11 +156,16 @@ std::string_view response_t::payload() {
     return view;
 }
 
+uint32_t response_t::get_extra_payload_idx() {
+    return m_extra_payloads_start_idx;
+}
+
 response_t::~response_t() {
     clear();
 }
 
 void response_t::clear() {
     m_payload.clear();
+    m_extra_payloads_start_idx = 0;
     m_type = resp_type_e::UNKNOWN_ANSWER;
 }

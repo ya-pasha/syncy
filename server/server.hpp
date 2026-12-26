@@ -7,7 +7,7 @@ struct request_t;
 struct response_t;
 
 // TODO: method "start" or method "run", that will realize his automata
-class server_t : public non_copyable {
+class server_t : public traits::non_copyable {
     // TODO: need to test this
     connection_storage_t<server_connection_t>& m_connection_storage = connection_storage_t<server_connection_t>::get();
 

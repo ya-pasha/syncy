@@ -2,12 +2,12 @@
 
 #include "network_api.hpp"
 #include "connection_storage.hpp"
-
+#include "traits/non_copyable.hpp"
 // TODO: I should realize three methods. First method will send HELLO_SERVER and ROLE_REQUEST to server.
 // Depends on value of ROLE_ANSWER we will call second or third methods that corresponds role's behavor.
 // Second and third methods are nested FSMs in external FSM
 
-class client_t : public non_copyable {
+class client_t : public traits::non_copyable {
     connection_storage_t<client_connection_t>& m_connection_storage = connection_storage_t<client_connection_t>::get();
 
     std::unique_ptr<base_api> m_api = nullptr;

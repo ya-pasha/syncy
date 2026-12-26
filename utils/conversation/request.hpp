@@ -20,7 +20,7 @@ enum class req_type_e : uint8_t {
 #define GROUP_ID_HEADER "grp_id="
 
 // TODO: test this
-struct request_t final : movable {
+struct request_t final : public traits::movable {
     request_t() = delete;
     request_t(const char* raw_data, size_t message_max_size);
 

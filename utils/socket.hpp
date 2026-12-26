@@ -11,9 +11,9 @@
 #include <string>
 
 #include "defines.h"
-#include "traits/non_copyable.hpp"
+#include "traits/movable.hpp"
 
-struct socket_t : public non_copyable {
+struct socket_t : public traits::movable {
     enum class type_e : uint8_t {
         UNKNOWN_SOCKET = 1 << 0,
         CLIENT_SOCKET = 1 << 1,
@@ -22,7 +22,7 @@ struct socket_t : public non_copyable {
 
     socket_t(type_e s_type, bool non_blocking = false);
     socket_t(socket_t&& other);
-    socket_t& operator=(socket_t&& other) = default;
+    socket_t& operator=(socket_t&& other);
     virtual ~socket_t();
 
     struct sockaddr_t {

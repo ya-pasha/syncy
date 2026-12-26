@@ -18,7 +18,7 @@ enum class resp_type_e : uint8_t {
 };
 
 // TODO: test this
-struct response_t final : movable {
+struct response_t final : public traits::movable {
     response_t() = delete;
 
     response_t(response_t&& other);
@@ -33,6 +33,7 @@ struct response_t final : movable {
     void append_to_payload(const std::string& extra_info);
     bool reset_extra_payload();
     std::string_view payload();
+    uint32_t get_extra_payload_idx();
 
     ~response_t();
     void clear();
